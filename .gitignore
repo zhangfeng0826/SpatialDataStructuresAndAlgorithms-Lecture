@@ -1,0 +1,5 @@
+Word/
+*.docx
+*.tmp
+Thumbs.db
+.DS_Store
