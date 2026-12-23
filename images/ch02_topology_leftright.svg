@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 465" width="680" height="465"><rect width="680" height="465" fill="#FFFFFF"/><text x="24" y="30" font-size="16" font-weight="bold" fill="#1F3A5F">左—右拓扑、悬挂弧段与桥的判定</text>
+<rect x="24" y="62" width="360" height="300" rx="8" fill="#EAF3FC" stroke="#DCE9F7"/>
+<text x="38" y="88" font-size="14" font-weight="bold" fill="#1F3A5F">弧段方向与左—右多边形</text>
+<!-- 三个多边形区域 -->
+<polygon points="70,130 190,118 200,235 78,250" fill="#DCE9F7" opacity="0.85" stroke="none"/>
+<polygon points="190,118 320,130 310,248 200,235" fill="#D5EFE4" opacity="0.8" stroke="none"/>
+<polygon points="78,250 200,235 310,248 295,325 90,325" fill="#F7E5D8" opacity="0.85" stroke="none"/>
+<text x="115" y="190" font-size="15" font-weight="bold" fill="#2E6FB7">P₁</text>
+<text x="245" y="190" font-size="15" font-weight="bold" fill="#3E8E6E">P₂</text>
+<text x="180" y="295" font-size="15" font-weight="bold" fill="#C2562E">P₃</text>
+<!-- 共享弧段 a1 (P1|P2) 与 a2 (P1|P3, P2|P3) -->
+<line x1="190" y1="118" x2="200" y2="235" stroke="#1F3A5F" stroke-width="2.8"/>
+<polygon points="195,172 191,180 199,179" fill="#1F3A5F"/>
+<text x="204" y="132" font-size="12" font-weight="bold" fill="#1F3A5F">a₁ ↑</text>
+<line x1="78" y1="250" x2="200" y2="235" stroke="#1F3A5F" stroke-width="2.8"/>
+<polygon points="146,241 138,237 139,246" fill="#1F3A5F"/>
+<text x="102" y="244" font-size="12" font-weight="bold" fill="#1F3A5F">a₂ →</text>
+<line x1="200" y1="235" x2="310" y2="248" stroke="#1F3A5F" stroke-width="2.8"/>
+<polygon points="262,239 254,242 260,249" fill="#1F3A5F"/>
+<text x="236" y="232" font-size="12" font-weight="bold" fill="#1F3A5F">a₃ →</text>
+<!-- 悬挂弧段 a4 -->
+<line x1="190" y1="118" x2="225" y2="104" stroke="#C2562E" stroke-width="2.6" stroke-dasharray="6,3"/>
+<circle cx="225" cy="104" r="4" fill="#C2562E"/>
+<text x="232" y="108" font-size="12" font-weight="bold" fill="#C2562E">a₄ 悬挂弧段</text>
+<!-- 桥 a5（P3 内部伸入并折返，两侧同为 P3） -->
+<path d="M 295,325 L 295,290 L 265,290 L 265,325" fill="none" stroke="#3E8E6E" stroke-width="2.4"/>
+<text x="232" y="314" font-size="11.5" font-weight="bold" fill="#3E8E6E">a₅ 桥</text>
+<!-- 结点 -->
+<circle cx="190" cy="118" r="4.5" fill="#1F3A5F"/><circle cx="200" cy="235" r="4.5" fill="#1F3A5F"/>
+<circle cx="78" cy="250" r="4.5" fill="#1F3A5F"/><circle cx="310" cy="248" r="4.5" fill="#1F3A5F"/>
+<text x="170" y="112" font-size="11.5" fill="#1F3A5F">N₁</text>
+<text x="204" y="252" font-size="11.5" fill="#1F3A5F">N₂</text>
+<text x="62" y="262" font-size="11.5" fill="#1F3A5F">N₃</text>
+<text x="313" y="262" font-size="11.5" fill="#1F3A5F">N₄</text>
+<text x="38" y="346" font-size="12" fill="#5A6A7A">沿有向弧段前进，左侧面记于左栏、右侧面记于右栏</text>
+
+<!-- 右侧拓扑表与判定 -->
+<rect x="404" y="62" width="252" height="300" rx="8" fill="#EAF3FC" stroke="#DCE9F7"/>
+<text x="418" y="88" font-size="14" font-weight="bold" fill="#1F3A5F">弧段—多边形表（左 | 右）</text>
+<text x="418" y="118" font-size="12.5" fill="#1F3A5F">a₁ ： P₂ | P₁</text>
+<text x="418" y="142" font-size="12.5" fill="#1F3A5F">a₂ ： P₁ | P₃</text>
+<text x="418" y="166" font-size="12.5" fill="#1F3A5F">a₃ ： P₂ | P₃</text>
+<text x="418" y="190" font-size="12.5" fill="#C2562E">a₄ ：∅ | P₂（悬挂弧段）</text>
+<text x="418" y="214" font-size="12.5" fill="#3E8E6E">a₅ ： P₃ | P₃（桥）</text>
+<line x1="418" y1="230" x2="642" y2="230" stroke="#DCE9F7"/>
+<text x="418" y="256" font-size="13.5" font-weight="bold" fill="#1F3A5F">由表直接判定拓扑错误</text>
+<text x="418" y="280" font-size="12" fill="#5A6A7A">• 悬挂：一侧多边形为空，或</text>
+<text x="430" y="298" font-size="12" fill="#5A6A7A">该结点仅关联 1 条弧段</text>
+<text x="418" y="322" font-size="12" fill="#5A6A7A">• 桥：左、右多边形标识相同</text>
+<text x="418" y="344" font-size="12" fill="#5A6A7A">• 闭合：环上首尾结点一致</text>
+
+<rect x="24" y="378" width="632" height="62" rx="6" fill="#DCE9F7" opacity="0.7"/>
+<text x="38" y="404" font-size="13.5" font-weight="bold" fill="#1F3A5F">共享边界冗余量：实体型存储 L_b + 2L_s，拓扑型存储 L_b + L_s，节省 L_s</text>
+<text x="38" y="428" font-size="13" fill="#C2562E">节省率 η = L_s / (L_b + 2L_s)；共享边界越长、相邻面越多，拓扑结构的优势越明显</text>
+</svg>

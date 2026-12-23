@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 490" width="680" height="490"><rect width="680" height="490" fill="#FFFFFF"/><text x="24" y="30" font-size="16" font-weight="bold" fill="#1F3A5F">图 9-14 从 GIS 路网要素到 CSR 的工程构建流水线</text><rect x="24" y="50" width="190" height="376" rx="8" fill="#EAF3FC" stroke="#DCE9F7"/>
+<rect x="236" y="50" width="196" height="376" rx="8" fill="#EAF3FC" stroke="#DCE9F7"/>
+<rect x="454" y="50" width="202" height="376" rx="8" fill="#EAF3FC" stroke="#DCE9F7"/>
+<text x="38" y="74" font-size="13" font-weight="bold" fill="#1F3A5F">① GIS 要素输入</text>
+<text x="250" y="74" font-size="13" font-weight="bold" fill="#1F3A5F">② 拓扑化与弧展开</text>
+<text x="468" y="74" font-size="13" font-weight="bold" fill="#1F3A5F">③ CSR 紧凑数组</text>
+<line x1="214" y1="235" x2="228" y2="235" stroke="#2E6FB7" stroke-width="2"/><polygon points="234,235 225,230 225,240" fill="#2E6FB7"/>
+<line x1="432" y1="235" x2="446" y2="235" stroke="#2E6FB7" stroke-width="2"/><polygon points="452,235 443,230 443,240" fill="#2E6FB7"/>
+<text x="38" y="102" font-size="11.5" font-weight="bold" fill="#2E6FB7">结点要素表（稳定 ID）</text>
+<rect x="38" y="110" width="162" height="74" rx="4" fill="#FFFFFF" stroke="#DCE9F7"/>
+<text x="48" y="128" font-size="11" fill="#1F3A5F">J01  J02  J03</text>
+<text x="48" y="148" font-size="11" fill="#1F3A5F">J04  J05  J06</text>
+<text x="48" y="168" font-size="11" fill="#1F3A5F">含高程 Z / 连通性组</text>
+<text x="38" y="208" font-size="11.5" font-weight="bold" fill="#2E6FB7">路段要素表（属性）</text>
+<rect x="38" y="216" width="162" height="162" rx="4" fill="#FFFFFF" stroke="#DCE9F7"/>
+<text x="46" y="233" font-size="9.6" fill="#1F3A5F">R1 J01-J02 双向 300m</text>
+<text x="46" y="251" font-size="9.6" fill="#1F3A5F">R2 J01-J03 双向 600m</text>
+<text x="46" y="269" font-size="9.6" fill="#1F3A5F">R3 J02→J03 单行</text>
+<text x="46" y="287" font-size="9.6" fill="#1F3A5F">R4 J03-J04 双向 400m</text>
+<text x="46" y="305" font-size="9.6" fill="#1F3A5F">R5 J02-J05 双向 600m</text>
+<text x="46" y="323" font-size="9.6" fill="#1F3A5F">R6 J05→J04 单行</text>
+<text x="46" y="341" font-size="9.6" fill="#1F3A5F">R7 J04-J06 双向 420m</text>
+<text x="46" y="359" font-size="9.6" fill="#1F3A5F">R8 J03-J05 双向 400m</text>
+<text x="38" y="392" font-size="10.5" fill="#C2562E">几何相交 ≠ 拓扑连通；</text>
+<text x="38" y="410" font-size="10.5" fill="#C2562E">立交桥按 Z 高程不合并</text>
+<rect x="248" y="100" width="172" height="92" rx="5" fill="#FFFFFF" stroke="#2E6FB7" stroke-width="1.3"/>
+<text x="256" y="120" font-size="11.2" font-weight="bold" fill="#2E6FB7">A. 稳定 ID → 连续下标</text>
+<text x="256" y="142" font-size="10" fill="#1F3A5F">node_index = {J01:0, ...}</text>
+<text x="256" y="162" font-size="10" fill="#1F3A5F">外部 ID 另存 node_ids 表</text>
+<line x1="334" y1="193" x2="328" y2="205" stroke="#5A6A7A" stroke-width="2"/><polygon points="334,205 325,200 325,210" fill="#5A6A7A"/>
+<rect x="248" y="206" width="172" height="92" rx="5" fill="#FFFFFF" stroke="#3E8E6E" stroke-width="1.3"/>
+<text x="256" y="226" font-size="11.2" font-weight="bold" fill="#3E8E6E">B. 按方向展开为弧</text>
+<text x="256" y="248" font-size="10" fill="#1F3A5F">双向路 → 2 条弧；单行 → 1 条</text>
+<text x="256" y="268" font-size="10" fill="#1F3A5F">t = 长度 / (限速 / 3.6)</text>
+<line x1="334" y1="299" x2="328" y2="311" stroke="#5A6A7A" stroke-width="2"/><polygon points="334,311 325,306 325,316" fill="#5A6A7A"/>
+<rect x="248" y="312" width="172" height="92" rx="5" fill="#FFFFFF" stroke="#7A5195" stroke-width="1.3"/>
+<text x="256" y="332" font-size="11.2" font-weight="bold" fill="#7A5195">C. 行分桶 + 行内排序</text>
+<text x="256" y="354" font-size="10" fill="#1F3A5F">8 条路段 → m = 14 条有向弧</text>
+<text x="256" y="374" font-size="10" fill="#1F3A5F">行内按 col_idx 有序，支持二分</text>
+<rect x="466" y="104" width="178" height="56" rx="4" fill="#FFFFFF" stroke="#2E6FB7" stroke-width="1.3"/>
+<text x="474" y="123" font-size="11" font-weight="bold" fill="#2E6FB7">row_ptr [7]</text>
+<text x="474" y="144" font-size="10" fill="#1F3A5F">0, 2, 5, 8, 10, 13, 14</text>
+<rect x="466" y="174" width="178" height="56" rx="4" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="474" y="193" font-size="11" font-weight="bold" fill="#1F3A5F">col_idx [14]</text>
+<text x="474" y="214" font-size="10" fill="#1F3A5F">1, 2, 0, 2, 4, 0, 3, ...</text>
+<rect x="466" y="244" width="178" height="56" rx="4" fill="#FFFFFF" stroke="#3E8E6E" stroke-width="1.3"/>
+<text x="474" y="263" font-size="11" font-weight="bold" fill="#3E8E6E">values  [14]</text>
+<text x="474" y="284" font-size="10" fill="#1F3A5F">36, 48, 36, 36, 54, ...</text>
+<rect x="466" y="314" width="178" height="56" rx="4" fill="#FFFFFF" stroke="#C2562E" stroke-width="1.3"/>
+<text x="474" y="333" font-size="11" font-weight="bold" fill="#C2562E">arc_road[14]</text>
+<text x="474" y="354" font-size="10" fill="#1F3A5F">R1, R2, R1, R3, R5, ...</text>
+<text x="466" y="396" font-size="10.5" font-weight="bold" fill="#C2562E">同一弧下标 k 纵向对齐</text>
+<text x="466" y="413" font-size="10" fill="#5A6A7A">拓扑与属性分离，便于列式计算</text>
+<rect x="24" y="438" width="632" height="40" rx="6" fill="#DCE9F7" stroke="#DCE9F7"/>
+<text x="38" y="463" font-size="11.5" fill="#1F3A5F">规模估算（int32 下标 + float32 权值）：本例 4 数组 196 B；100 万结点 / 250 万路段 ≈ 61 MiB，邻接矩阵需 3.64 TiB</text></svg>

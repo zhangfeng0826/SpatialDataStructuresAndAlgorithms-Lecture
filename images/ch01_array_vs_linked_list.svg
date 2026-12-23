@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 640" width="680" height="640" role="img">
+  <title>数组与链表的内存布局与操作差异对比</title>
+  <desc>上半部分展示数组在连续内存中按下标直接定位，插入需整体后移；下半部分展示链表结点分散存放、靠指针串联，查找需顺链遍历、插入只需改指针；底部汇总核心差异与 GIS 中的典型对应。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "SimHei", sans-serif; }
+    .th { font-size: 14px; font-weight: 500; fill: #1F2937; }
+    .ts { font-size: 12px; font-weight: 400; fill: #57606A; }
+  </style>
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="680" height="640" fill="#FFFFFF"/>
+
+  <text class="th" x="40" y="48" fill="#1F2937">数组与链表：同一批数据，两种存储方式</text>
+  <text class="ts" x="40" y="66" fill="#57606A">以 4 个高校点位为例，看它们在内存里如何摆放</text>
+
+  <rect x="40" y="78" width="600" height="194" rx="12" fill="#F8FAFC" stroke="#D0D7DE" stroke-width="0.5"/>
+  <rect x="40" y="92" width="4" height="16" rx="2" fill="#2563EB"/>
+  <text class="th" x="52" y="100" dominant-baseline="central" fill="#1F2937">数组（顺序存储）</text>
+  <text class="ts" x="184" y="100" dominant-baseline="central" fill="#57606A">内存连续，一格挨一格</text>
+
+  <text class="ts" x="130" y="126" text-anchor="middle" fill="#57606A">下标 0</text>
+  <text class="ts" x="270" y="126" text-anchor="middle" fill="#57606A">下标 1</text>
+  <text class="ts" x="410" y="126" text-anchor="middle" fill="#57606A">下标 2</text>
+  <text class="ts" x="550" y="126" text-anchor="middle" fill="#57606A">下标 3</text>
+
+  <rect x="60" y="134" width="140" height="54" rx="0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.5"/>
+  <text class="th" x="130" y="152" text-anchor="middle" dominant-baseline="central" fill="#1E3A8A">P1</text>
+  <text class="ts" x="130" y="172" text-anchor="middle" dominant-baseline="central" fill="#1E40AF">(117.19, 36.17)</text>
+  <rect x="200" y="134" width="140" height="54" rx="0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.5"/>
+  <text class="th" x="270" y="152" text-anchor="middle" dominant-baseline="central" fill="#1E3A8A">P2</text>
+  <text class="ts" x="270" y="172" text-anchor="middle" dominant-baseline="central" fill="#1E40AF">(117.18, 36.15)</text>
+  <rect x="340" y="134" width="140" height="54" rx="0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.5"/>
+  <text class="th" x="410" y="152" text-anchor="middle" dominant-baseline="central" fill="#1E3A8A">P3</text>
+  <text class="ts" x="410" y="172" text-anchor="middle" dominant-baseline="central" fill="#1E40AF">(116.31, 39.88)</text>
+  <rect x="480" y="134" width="140" height="54" rx="0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.5"/>
+  <text class="th" x="550" y="152" text-anchor="middle" dominant-baseline="central" fill="#1E3A8A">P4</text>
+  <text class="ts" x="550" y="172" text-anchor="middle" dominant-baseline="central" fill="#1E40AF">(116.40, 39.90)</text>
+
+  <text class="ts" x="60" y="214" fill="#1F2937">地址 = base + i × 单元大小　→　按下标直接算出位置，O(1)</text>
+  <text class="ts" x="60" y="240" fill="#57606A">在中间插入：后面的元素必须整体向后挪，O(n)</text>
+
+  <rect x="40" y="288" width="600" height="176" rx="12" fill="#F8FAFC" stroke="#D0D7DE" stroke-width="0.5"/>
+  <rect x="40" y="302" width="4" height="16" rx="2" fill="#0D9488"/>
+  <text class="th" x="52" y="310" dominant-baseline="central" fill="#1F2937">链表（链式存储）</text>
+  <text class="ts" x="184" y="310" dominant-baseline="central" fill="#57606A">结点分散，靠指针串起来</text>
+
+  <text class="ts" x="56" y="345" dominant-baseline="central" fill="#1F2937">head</text>
+  <line x1="90" y1="345" x2="94" y2="345" stroke="#57606A" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)"/>
+
+  <rect x="96" y="322" width="104" height="46" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="0.5"/>
+  <line x1="160" y1="322" x2="160" y2="368" stroke="#5EEAD4" stroke-width="0.5"/>
+  <text class="th" x="128" y="345" text-anchor="middle" dominant-baseline="central" fill="#115E59">P1</text>
+  <text class="ts" x="180" y="345" text-anchor="middle" dominant-baseline="central" fill="#0F766E">→</text>
+
+  <rect x="228" y="342" width="104" height="46" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="0.5"/>
+  <line x1="292" y1="342" x2="292" y2="388" stroke="#5EEAD4" stroke-width="0.5"/>
+  <text class="th" x="260" y="365" text-anchor="middle" dominant-baseline="central" fill="#115E59">P2</text>
+  <text class="ts" x="312" y="365" text-anchor="middle" dominant-baseline="central" fill="#0F766E">→</text>
+
+  <rect x="360" y="322" width="104" height="46" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="0.5"/>
+  <line x1="424" y1="322" x2="424" y2="368" stroke="#5EEAD4" stroke-width="0.5"/>
+  <text class="th" x="392" y="345" text-anchor="middle" dominant-baseline="central" fill="#115E59">P3</text>
+  <text class="ts" x="444" y="345" text-anchor="middle" dominant-baseline="central" fill="#0F766E">→</text>
+
+  <rect x="492" y="342" width="104" height="46" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="0.5"/>
+  <line x1="556" y1="342" x2="556" y2="388" stroke="#5EEAD4" stroke-width="0.5"/>
+  <text class="th" x="524" y="365" text-anchor="middle" dominant-baseline="central" fill="#115E59">P4</text>
+  <text class="ts" x="576" y="365" text-anchor="middle" dominant-baseline="central" fill="#0F766E">NULL</text>
+
+  <line x1="202" y1="345" x2="226" y2="365" stroke="#57606A" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)"/>
+  <line x1="334" y1="365" x2="358" y2="345" stroke="#57606A" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)"/>
+  <line x1="466" y1="345" x2="490" y2="365" stroke="#57606A" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)"/>
+
+  <text class="ts" x="60" y="414" fill="#1F2937">按下标找第 i 个：必须从头顺链逐个走，O(i)</text>
+  <text class="ts" x="60" y="438" fill="#57606A">在已知位置插入：只需改相邻两个指针，O(1)</text>
+
+  <text class="th" x="40" y="482" fill="#1F2937">核心差异与 GIS 中的对应</text>
+  <text class="ts" x="40" y="504" fill="#1F2937">数组</text>
+  <text class="ts" x="352" y="504" fill="#1F2937">链表</text>
+  <line x1="40" y1="512" x2="640" y2="512" stroke="#D0D7DE" stroke-width="0.5"/>
+  <line x1="336" y1="496" x2="336" y2="590" stroke="#D0D7DE" stroke-width="0.5"/>
+
+  <text class="ts" x="40" y="528" fill="#57606A">内存：连续的一段格子</text>
+  <text class="ts" x="352" y="528" fill="#57606A">内存：分散结点 + 指针</text>
+  <text class="ts" x="40" y="548" fill="#57606A">按下标取值：直接算地址 O(1)</text>
+  <text class="ts" x="352" y="548" fill="#57606A">按下标取值：顺链查找 O(i)</text>
+  <text class="ts" x="40" y="568" fill="#57606A">中间插入：整体搬移 O(n)</text>
+  <text class="ts" x="352" y="568" fill="#57606A">中间插入：改两个指针 O(1)</text>
+  <text class="ts" x="40" y="588" fill="#1F2937">GIS 影子：规则格网 DEM 二维数组</text>
+  <text class="ts" x="352" y="588" fill="#1F2937">GIS 影子：弧段—节点邻接关系</text>
+</svg>

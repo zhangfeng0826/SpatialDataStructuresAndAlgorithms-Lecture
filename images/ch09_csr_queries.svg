@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 490" width="680" height="490"><rect width="680" height="490" fill="#FFFFFF"/><text x="24" y="30" font-size="16" font-weight="bold" fill="#1F3A5F">图 9-15 CSR 正向/反向遍历与弧状态转向过滤</text><rect x="24" y="48" width="308" height="382" rx="8" fill="#EAF3FC" stroke="#DCE9F7"/>
+<text x="38" y="72" font-size="13" font-weight="bold" fill="#1F3A5F">(a) 正向 CSR 与反向 CSC</text>
+<text x="38" y="100" font-size="11.5" font-weight="bold" fill="#2E6FB7">正向 CSR：查 J03 的出弧</text>
+<rect x="38" y="110" width="280" height="108" rx="5" fill="#FFFFFF" stroke="#DCE9F7"/>
+<text x="48" y="131" font-size="10.5" fill="#1F3A5F">k ∈ [row_ptr[2], row_ptr[3]) = [5, 8)</text>
+<rect x="48" y="142" width="260" height="19" rx="3" fill="#EAF3FC"/>
+<text x="56" y="156" font-size="10.5" fill="#1F3A5F">k=5: J01, 48s, R2</text>
+<rect x="48" y="165" width="260" height="19" rx="3" fill="#EAF3FC"/>
+<text x="56" y="179" font-size="10.5" fill="#1F3A5F">k=6: J04, 40s, R4</text>
+<rect x="48" y="188" width="260" height="19" rx="3" fill="#EAF3FC"/>
+<text x="56" y="202" font-size="10.5" fill="#1F3A5F">k=7: J05, 45s, R8</text>
+<text x="38" y="242" font-size="10.5" fill="#3E8E6E">三数组连续存储 → 单行缓存即可读出邻居</text>
+<text x="38" y="274" font-size="11.5" font-weight="bold" fill="#7A5195">反向 CSC：查 J03 的入弧 / 入度</text>
+<rect x="38" y="284" width="280" height="112" rx="5" fill="#FFFFFF" stroke="#DCE9F7"/>
+<text x="48" y="305" font-size="10.5" fill="#1F3A5F">按目标列重排，得 J03 入度 = 4</text>
+<text x="52" y="326" font-size="10" fill="#1F3A5F">J01 --R2--> J03（48s）</text>
+<text x="52" y="344" font-size="10" fill="#1F3A5F">J02 --R3--> J03（36s）</text>
+<text x="52" y="362" font-size="10" fill="#1F3A5F">J04 --R4--> J03（40s）</text>
+<text x="52" y="380" font-size="10" fill="#1F3A5F">J05 --R8--> J03（45s）</text>
+<text x="38" y="412" font-size="10.5" fill="#5A6A7A">用途：入度统计、逆向可达性、OD 反查</text>
+<rect x="348" y="48" width="308" height="382" rx="8" fill="#EAF3FC" stroke="#DCE9F7"/>
+<text x="362" y="72" font-size="13" font-weight="bold" fill="#1F3A5F">(b) 弧状态 Dijkstra 与禁转过滤</text>
+<text x="362" y="100" font-size="11" fill="#1F3A5F">状态 = (当前结点 u, 入路段 in_road)</text>
+<text x="362" y="120" font-size="10.5" fill="#5A6A7A">仅在 in_road 未知时禁转判断可跳过</text>
+<line x1="402" y1="168" x2="454" y2="168" stroke="#3E8E6E" stroke-width="2.5"/>
+<text x="408.0" y="159" font-size="9.5" font-weight="bold" fill="#3E8E6E">R2 48s</text>
+<line x1="486" y1="168" x2="538" y2="168" stroke="#3E8E6E" stroke-width="2.5"/>
+<text x="492.0" y="159" font-size="9.5" font-weight="bold" fill="#3E8E6E">R4 40s</text>
+<line x1="570" y1="168" x2="610" y2="168" stroke="#3E8E6E" stroke-width="2.5"/>
+<text x="570.0" y="159" font-size="9.5" font-weight="bold" fill="#3E8E6E">R7 43.2s</text>
+<circle cx="386" cy="168" r="15" fill="#FFFFFF" stroke="#2E6FB7" stroke-width="2"/>
+<text x="375" y="172" font-size="11.5" font-weight="bold" fill="#2E6FB7">J01</text>
+<circle cx="470" cy="168" r="15" fill="#FFFFFF" stroke="#2E6FB7" stroke-width="2"/>
+<text x="459" y="172" font-size="11.5" font-weight="bold" fill="#2E6FB7">J03</text>
+<circle cx="554" cy="168" r="15" fill="#FFFFFF" stroke="#2E6FB7" stroke-width="2"/>
+<text x="543" y="172" font-size="11.5" font-weight="bold" fill="#2E6FB7">J04</text>
+<circle cx="626" cy="168" r="15" fill="#FFFFFF" stroke="#2E6FB7" stroke-width="2"/>
+<text x="615" y="172" font-size="11.5" font-weight="bold" fill="#2E6FB7">J06</text>
+<text x="362" y="148" font-size="11" font-weight="bold" fill="#3E8E6E">正常：131.2 s（R2→R4→R7）</text>
+<text x="496" y="206" font-size="10.5" font-weight="bold" fill="#C2562E">✕ 禁转 (R2, J03, R4)</text>
+<line x1="400" y1="300" x2="432" y2="300" stroke="#2E6FB7" stroke-width="2.3"/>
+<text x="408.0" y="291" font-size="9.5" font-weight="bold" fill="#2E6FB7">R1</text>
+<line x1="460" y1="300" x2="492" y2="300" stroke="#2E6FB7" stroke-width="2.3"/>
+<text x="468.0" y="291" font-size="9.5" font-weight="bold" fill="#2E6FB7">R3</text>
+<line x1="520" y1="300" x2="552" y2="300" stroke="#2E6FB7" stroke-width="2.3"/>
+<text x="528.0" y="291" font-size="9.5" font-weight="bold" fill="#2E6FB7">R4</text>
+<line x1="580" y1="300" x2="612" y2="300" stroke="#2E6FB7" stroke-width="2.3"/>
+<text x="588.0" y="291" font-size="9.5" font-weight="bold" fill="#2E6FB7">R7</text>
+<circle cx="386" cy="300" r="14" fill="#FFFFFF" stroke="#2E6FB7" stroke-width="2"/>
+<text x="376" y="304" font-size="11" font-weight="bold" fill="#2E6FB7">J01</text>
+<circle cx="446" cy="300" r="14" fill="#FFFFFF" stroke="#2E6FB7" stroke-width="2"/>
+<text x="436" y="304" font-size="11" font-weight="bold" fill="#2E6FB7">J02</text>
+<circle cx="506" cy="300" r="14" fill="#FFFFFF" stroke="#2E6FB7" stroke-width="2"/>
+<text x="496" y="304" font-size="11" font-weight="bold" fill="#2E6FB7">J03</text>
+<circle cx="566" cy="300" r="14" fill="#FFFFFF" stroke="#2E6FB7" stroke-width="2"/>
+<text x="556" y="304" font-size="11" font-weight="bold" fill="#2E6FB7">J04</text>
+<circle cx="626" cy="300" r="14" fill="#FFFFFF" stroke="#2E6FB7" stroke-width="2"/>
+<text x="616" y="304" font-size="11" font-weight="bold" fill="#2E6FB7">J06</text>
+<text x="362" y="266" font-size="11" font-weight="bold" fill="#2E6FB7">禁转后：155.2 s（绕行 R1→R3）</text>
+<text x="362" y="348" font-size="10.5" fill="#1F3A5F">封路：按 arc_road 屏蔽整条路段的所有弧</text>
+<text x="362" y="370" font-size="10.5" fill="#1F3A5F">禁转：扩展状态空间后过滤三元组</text>
+<text x="362" y="398" font-size="10.5" font-weight="bold" fill="#C2562E">不可用「普通结点状态」直接套禁转</text>
+<rect x="24" y="440" width="632" height="38" rx="6" fill="#DCE9F7" stroke="#DCE9F7"/>
+<text x="38" y="464" font-size="11" fill="#1F3A5F">CSR 只表达「结点—弧」拓扑；封路按路段掩码过滤，禁转需另存 Turn 表并升为弧状态</text></svg>
