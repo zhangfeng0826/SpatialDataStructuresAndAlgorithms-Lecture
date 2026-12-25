@@ -7,11 +7,11 @@
 
 * [第1章 导论](ch01-introduction.md)
 * [第2章 矢量数据结构](ch02-vector-data-structures.md)
-* [第3章 矢量数据算法](ch03-vector-algorithms.md)
+* [第3章 矢量算法](ch03-vector-algorithms.md)
 * [第4章 栅格数据结构和算法](ch04-raster-structures-algorithms.md)
 * [第5章 矢量和栅格的转换算法](ch05-raster-vector-conversion.md)
 * [第6章 空间索引](ch06-spatial-index.md)
-* [第7章 表面数据结构与算法](ch07-surface-structures.md)
+* [第7章 表面数据结构](ch07-surface-structures.md)
 * [第8章 表面算法](ch08-surface-algorithms.md)
 * [第9章 网络数据结构](ch09-network-structures.md)
 * [第10章 网络算法](ch10-network-algorithms.md)
