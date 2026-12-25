@@ -2,7 +2,7 @@
 # 用法：pip install mkdocs-material && mkdocs serve（本地预览）/ mkdocs build（生成静态站）
 # 说明：正文与配图都在 docs/ 下（该目录同时被 GitBook 用作根目录），
 #       构建产物输出到仓库外的 ../site_v4，不污染版本库。
-site_name: 空间数据结构与算法（V4 修订版）
+site_name: 空间数据结构与算法
 site_description: 理论课讲义：矢量/栅格数据结构、空间索引、表面与网络算法，配 16 次上机实验与可运行代码
 docs_dir: docs
 site_dir: ../site_v4
