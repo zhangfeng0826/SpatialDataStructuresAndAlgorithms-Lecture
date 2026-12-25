@@ -4,6 +4,11 @@ Word/
 Thumbs.db
 .DS_Store
 
+# IDE / 编辑器
+.idea/
+*.iml
+.vscode/
+
 # Python 运行产物（docs/labs 下的实验脚本会产生）
 __pycache__/
 *.py[cod]
