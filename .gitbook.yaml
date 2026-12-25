@@ -1,0 +1,8 @@
+root: docs/
+
+structure:
+  readme: README.md
+  summary: SUMMARY.md
+
+# 说明：正文放在 docs/ 下，与 MkDocs 的约定一致；
+# 本仓库同时可用 GitBook（从 GitHub 导入）与 MkDocs（GitHub Pages）发布。

@@ -1,0 +1,55 @@
+name: 构建并发布在线讲义
+
+# 兜底方案：不用 GitBook 时，用 MkDocs Material 把同一批 Markdown 发布到 GitHub Pages。
+# 在仓库 Settings → Pages 里把 Source 设为 "GitHub Actions" 即可生效。
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 安装 MkDocs Material
+        run: pip install mkdocs-material
+
+      - name: 构建站点
+        run: mkdocs build
+
+      # mkdocs.yml 里 site_dir 指向仓库外的 ../site_v4，这里再收进工作区供上传
+      - name: 收集构建产物
+        run: |
+          mkdir -p artifact
+          cp -r ../site_v4/. artifact/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: artifact
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

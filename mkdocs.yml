@@ -1,0 +1,90 @@
+# MkDocs 配置（GitHub Pages 兜底方案）
+# 用法：pip install mkdocs-material && mkdocs serve（本地预览）/ mkdocs build（生成静态站）
+# 说明：正文与配图都在 docs/ 下（该目录同时被 GitBook 用作根目录），
+#       构建产物输出到仓库外的 ../site_v4，不污染版本库。
+site_name: 空间数据结构与算法（V4 修订版）
+site_description: 理论课讲义：矢量/栅格数据结构、空间索引、表面与网络算法，配 16 次上机实验与可运行代码
+docs_dir: docs
+site_dir: ../site_v4
+use_directory_urls: true
+copyright: 张峰 · 山东农业大学 · CC BY-NC-SA 4.0
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      toggle:
+        icon: material/brightness-7
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      toggle:
+        icon: material/brightness-4
+        name: 切换到浅色模式
+
+# 只收录正文与附录；实验代码、图示脚本与站点配置不参与渲染
+exclude_docs: |
+  labs/
+  .github/
+  SUMMARY.md
+  .gitbook.yaml
+
+nav:
+  - 首页: README.md
+  - 前言: preface.md
+  - 正文:
+      - 第1章 导论: ch01-introduction.md
+      - 第2章 矢量数据结构: ch02-vector-data-structures.md
+      - 第3章 矢量数据算法: ch03-vector-algorithms.md
+      - 第4章 栅格数据结构和算法: ch04-raster-structures-algorithms.md
+      - 第5章 矢量和栅格的转换算法: ch05-raster-vector-conversion.md
+      - 第6章 空间索引: ch06-spatial-index.md
+      - 第7章 表面数据结构与算法: ch07-surface-structures.md
+      - 第8章 表面算法: ch08-surface-algorithms.md
+      - 第9章 网络数据结构: ch09-network-structures.md
+      - 第10章 网络算法: ch10-network-algorithms.md
+  - 附录:
+      - 附录 A Python 地理空间库: app-a-python-libraries.md
+      - 附录 B 质量、误差与精度: app-b-data-quality.md
+      - 附录 C Markdown 转 Word: app-c-markdown-to-word.md
+      - 附录 D 课程设计指导: app-d-course-design.md
+      - 附录 E 实验指导（16 次）: app-e-labs.md
+  - 修订记录: revision-notes.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  # 讲义大量使用 \( ... \) 与 \[ ... \]，交给 MathJax 渲染
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
