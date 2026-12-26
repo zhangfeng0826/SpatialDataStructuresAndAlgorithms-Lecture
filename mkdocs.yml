@@ -10,7 +10,7 @@ site_url: https://zhangfeng0826.github.io/SpatialDataStructuresAndAlgorithms-Lec
 docs_dir: docs
 site_dir: ../site_v4
 use_directory_urls: true
-copyright: 张峰 · 山东农业大学 · CC BY-NC-SA 4.0
+copyright: zhangfeng@sdau.edu.cn · CC BY-NC-SA 4.0
 
 theme:
   name: material

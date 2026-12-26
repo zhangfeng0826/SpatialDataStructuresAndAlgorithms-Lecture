@@ -29,4 +29,4 @@
 
 - **可运行代码**：每章示例对应独立仓库 [SpatialDataStructuresAndAlgorithms](https://github.com/zhangfeng0826/SpatialDataStructuresAndAlgorithms)，采用 MIT 许可，含 `run_all.py` 批量自检与 16 组实验代码。
 - **许可**：本讲义文字与插图采用 CC BY-NC-SA 4.0，条款见 [LICENSE](LICENSE)；课堂使用无需另行授权，如有其他需求请联系作者。
-- **引用**：张峰.《空间数据结构与算法》. 山东农业大学, 2026.
+
