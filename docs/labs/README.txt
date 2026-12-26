@@ -13,13 +13,23 @@ labs/labNN/
 
 运行环境
 --------
-Windows PowerShell 5 下先设置环境变量，再调用 QGIS 自带的 Python：
+需要 Python 3.10 及以上，并安装 numpy、scipy、shapely（个别实验还要 matplotlib）。
+建议先建虚拟环境再装依赖：
 
-    $env:PYTHONHOME="C:\Program Files\QGIS 4.0.3\apps\Python312"
-    $env:PYTHONIOENCODING="utf-8"
-    & "C:\Program Files\QGIS 4.0.3\bin\python.exe" check.py --solution
+    python -m venv .venv
+    .venv\Scripts\activate            # Windows PowerShell
+    pip install numpy scipy shapely matplotlib
 
-版本：Python 3.12.13 / numpy 2.4.6 / scipy 1.17.1 / shapely 2.1.2。
+之后在每个实验目录下直接运行即可（无需设置 PYTHONHOME 等变量）：
+
+    python check.py --solution        # 验收教师版
+    python check.py                   # 验收学生版
+    python labNN.py                   # 直接看演示输出
+
+若本机同时装了多个 Python（如 QGIS 自带解释器、Anaconda），请用 venv 或
+显式写出解释器全路径，避免装到 A 环境、跑到 B 环境。
+
+版本：Python 3.12 / numpy 2.4 / scipy 1.17 / shapely 2.1（更低版本通常也可）。
 
 验收方式
 --------
