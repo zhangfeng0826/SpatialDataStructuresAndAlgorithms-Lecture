@@ -2,7 +2,7 @@
 
 理论课讲义源码仓库。正文为 Markdown，配图在 `docs/images/`，上机实验代码在 `docs/labs/`。
 
-- 在线阅读（正文入口）：[docs/index.md](docs/index.md)
+- 在线阅读（正文入口）：[Git Docs](https://zhangfeng0826.github.io/SpatialDataStructuresAndAlgorithms-Lecture)
 - 目录：[docs/SUMMARY.md](docs/SUMMARY.md)
 - 许可：[docs/LICENSE](docs/LICENSE) —— 文字与插图 CC BY-NC-SA 4.0；配套代码（独立仓库）MIT
 
