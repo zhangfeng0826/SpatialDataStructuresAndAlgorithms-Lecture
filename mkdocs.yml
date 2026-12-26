@@ -4,6 +4,9 @@
 #       构建产物输出到仓库外的 ../site_v4，不污染版本库。
 site_name: 空间数据结构与算法
 site_description: 理论课讲义：矢量/栅格数据结构、空间索引、表面与网络算法，配 16 次上机实验与可运行代码
+# site_url 必须给出：MkDocs 只在配置了 site_url 时才生成 sitemap.xml（否则该文件为空），
+# 同时也决定 canonical 链接与搜索结果里的绝对地址。
+site_url: https://zhangfeng0826.github.io/SpatialDataStructuresAndAlgorithms-Lecture/
 docs_dir: docs
 site_dir: ../site_v4
 use_directory_urls: true
