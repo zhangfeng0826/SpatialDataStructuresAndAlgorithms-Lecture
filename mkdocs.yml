@@ -58,9 +58,8 @@ nav:
   - 附录:
       - 附录 A Python 地理空间库: app-a-python-libraries.md
       - 附录 B 质量、误差与精度: app-b-data-quality.md
-      - 附录 C Markdown 转 Word: app-c-markdown-to-word.md
-      - 附录 D 课程设计指导: app-d-course-design.md
-      - 附录 E 实验指导（16 次）: app-e-labs.md
+      - 附录 C 课程设计指导: app-c-course-design.md
+      - 附录 D 实验指导（16 次）: app-d-labs.md
   - 修订记录: revision-notes.md
 
 markdown_extensions:

@@ -13,7 +13,7 @@ docs/                 讲义正文、附录、配图与实验代码（GitBook �
   README.md           讲义封面页，同时充当 MkDocs 站点首页
   SUMMARY.md          GitBook 目录
   ch01-introduction.md ~ ch10-network-algorithms.md
-  app-a-python-libraries.md ~ app-e-labs.md
+  app-a-python-libraries.md ~ app-d-labs.md
   revision-notes.md   V2 → V4 修订记录
   images/             全书插图
   labs/               16 组实验代码

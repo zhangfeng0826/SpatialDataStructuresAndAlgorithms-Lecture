@@ -20,9 +20,8 @@
 
 * [附录 A：Python 地理空间数据处理开源库概览](app-a-python-libraries.md)
 * [附录 B：空间数据的质量、误差与精度评定](app-b-data-quality.md)
-* [附录 C：Markdown 转 Word 的公式转换与排版核查](app-c-markdown-to-word.md)
-* [附录 D：课程设计指导——从 OSM 数据到服务区分析](app-d-course-design.md)
-* [附录 E：实验指导——16 次上机实验（AI 时代的实验课）](app-e-labs.md)
+* [附录 C：课程设计指导——从 OSM 数据到服务区分析](app-c-course-design.md)
+* [附录 D：实验指导——16 次上机实验（AI 时代的实验课）](app-d-labs.md)
 
 ## 文档
 
